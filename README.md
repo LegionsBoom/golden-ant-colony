@@ -73,6 +73,10 @@ python run_colony.py --reset --task schedule
 python scripts/test_phase6.py
 python scripts/merge_peer_crdt.py path\to\peer\merge_doc.json
 
+# Phase 7 — code domain + CI (see docs/PHASE7.md)
+python run_colony.py --reset --task code
+python scripts/test_phase7.py
+
 # Architecture diagram
 python scripts/export_diagram.py
 ```
@@ -90,8 +94,8 @@ git commit -m "colony bootstrap"
 | Stage | Environment |
 |-------|-------------|
 | Now | Vector pheromone + JSON + milestone Git + CRDT op-log |
-| Now | Phase 6 LWW merge CRDT + optional Automerge |
-| Later | `code` domain, network CRDT sync, distributed colonies |
+| Now | Phase 7 `code` domain + GitHub Actions CI |
+| Later | LLM code patches, network CRDT sync, distributed colonies |
 | Vision | Fractal hierarchical phi-scaled fields |
 
 ## Pressure rule

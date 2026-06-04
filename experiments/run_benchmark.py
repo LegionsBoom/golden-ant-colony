@@ -63,7 +63,11 @@ def write_csv(path: Path, rows: list[dict]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Golden Ant Colony benchmark")
-    parser.add_argument("--domain", default="schedule", choices=["schedule", "story", "both"])
+    parser.add_argument(
+        "--domain",
+        default="schedule",
+        choices=["schedule", "story", "code", "both"],
+    )
     parser.add_argument("--runs", type=int, default=5, help="Trials per condition")
     parser.add_argument("--ticks", type=int, default=25, help="Max ticks / conversation rounds")
     parser.add_argument(
@@ -84,7 +88,10 @@ def main() -> int:
         args.domain = "schedule"
         args.conditions = ["stigmergy_full", "stigmergy_no_field", "conversation"]
 
-    domains = ["schedule", "story"] if args.domain == "both" else [args.domain]
+    if args.domain == "both":
+        domains = ["schedule", "story", "code"]
+    else:
+        domains = [args.domain]
     conditions = args.conditions or list(ABLATIONS.keys()) + [CONVERSATION_CONDITION]
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")

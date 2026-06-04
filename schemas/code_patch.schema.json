@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CodePatch",
+  "type": "object",
+  "required": ["contents", "region"],
+  "properties": {
+    "contents": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 8 }
+    },
+    "region": { "type": "string", "pattern": "^F[0-9]+$" },
+    "mode": { "enum": ["llm", "heuristic", "heuristic-fallback"] }
+  },
+  "additionalProperties": false
+}

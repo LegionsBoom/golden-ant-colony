@@ -19,7 +19,7 @@ from tasks.registry import get_domain
 def main() -> int:
     parser = argparse.ArgumentParser(description="Merge peer merge_doc.json into local colony")
     parser.add_argument("peer_doc", type=Path, help="Path to peer crdt/merge_doc.json")
-    parser.add_argument("--domain", default="schedule", choices=["schedule", "story"])
+    parser.add_argument("--domain", default="schedule", choices=["schedule", "story", "code"])
     args = parser.parse_args()
 
     if not args.peer_doc.exists():

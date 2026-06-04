@@ -17,6 +17,8 @@ def validate_patch(domain: str, patch: dict[str, Any]) -> tuple[bool, str | None
             _validate_schedule_patch(patch)
         elif domain == "story":
             _validate_story_patch(patch)
+        elif domain == "code":
+            _validate_code_patch(patch)
         else:
             return False, f"unknown domain: {domain}"
         return True, None
@@ -69,6 +71,28 @@ def _validate_story_patch(patch: dict[str, Any]) -> None:
         raise PatchValidationError("invalid mode")
 
 
+def _validate_code_patch(patch: dict[str, Any]) -> None:
+    if not isinstance(patch, dict):
+        raise PatchValidationError("patch must be an object")
+    if "contents" not in patch or "region" not in patch:
+        raise PatchValidationError("code patch requires contents and region")
+    region = patch["region"]
+    if not isinstance(region, str) or not region:
+        raise PatchValidationError("region must be a non-empty string")
+    contents = patch["contents"]
+    if not isinstance(contents, dict):
+        raise PatchValidationError("contents must be an object")
+    if region not in contents:
+        raise PatchValidationError(f"contents missing region {region}")
+    src = contents[region]
+    if not isinstance(src, str) or not src.strip():
+        raise PatchValidationError("source must be non-empty string")
+    if "NotImplementedError" in src:
+        raise PatchValidationError("source must not raise NotImplementedError")
+    if patch.get("mode") not in (None, "llm", "heuristic", "heuristic-fallback"):
+        raise PatchValidationError("invalid mode")
+
+
 def validate_patch_for_artifact(
     domain: str,
     artifact: dict[str, Any],
@@ -88,4 +112,7 @@ def validate_patch_for_artifact(
     elif domain == "story":
         if patch["region"] not in {b["id"] for b in artifact.get("beats", [])}:
             return False, "region not in beats"
+    elif domain == "code":
+        if patch["region"] not in {f["id"] for f in artifact.get("files", [])}:
+            return False, "region not in files"
     return True, None

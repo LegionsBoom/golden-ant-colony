@@ -147,7 +147,7 @@ def bootstrap(domain_name: str, reset: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Golden Ant Colony LLM")
     parser.add_argument("--reset", action="store_true", help="Clear workspace")
-    parser.add_argument("--task", default=DEFAULT_DOMAIN, choices=["schedule", "story"])
+    parser.add_argument("--task", default=DEFAULT_DOMAIN, choices=["schedule", "story", "code"])
     parser.add_argument("--ticks", type=int, default=MAX_TICKS)
     parser.add_argument("--poll", type=float, default=POLL_SECONDS)
     parser.add_argument("--once", action="store_true", help="Single tick then exit")

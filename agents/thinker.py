@@ -15,7 +15,12 @@ class ThinkerAgent(StigmergicAgent):
         domain = ctx.domain
 
         artifact = git.load_artifact()
-        if not artifact.get("beats") and not artifact.get("meetings"):
+        empty = (
+            (domain.name == "schedule" and not artifact.get("meetings"))
+            or (domain.name == "story" and not artifact.get("beats"))
+            or (domain.name == "code" and not artifact.get("files"))
+        )
+        if empty:
             git.save_artifact(domain.default_artifact())
             artifact = git.load_artifact()
 

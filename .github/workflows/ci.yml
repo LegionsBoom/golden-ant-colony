@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Patch validation
+        run: python scripts/test_patch_validate.py
+
+      - name: Phase smoke tests
+        run: |
+          python scripts/test_phase3.py
+          python scripts/test_phase4.py
+          python scripts/test_phase5.py
+          python scripts/test_phase6.py
+          python scripts/test_phase7.py
+
+      - name: Regression (schedule, story, code)
+        run: python scripts/regression.py

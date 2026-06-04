@@ -37,6 +37,12 @@ def main() -> int:
     ok, _ = validate_patch_for_artifact("story", story, good_story)
     assert ok, "good story should pass artifact validation"
 
+    code = get_domain("code").default_artifact()
+    code_patch = get_domain("code").greedy_patch(code, "F1", 0)
+    assert code_patch is not None
+    ok, _ = validate_patch_for_artifact("code", code, code_patch)
+    assert ok, "good code patch should pass artifact validation"
+
     print("patch_validate: all checks passed")
     return 0
 

@@ -49,8 +49,6 @@ pip install automerge
 - `--no-merge-crdt` — op-log only (Phase 4 behavior)
 - `--merge-peer PATH` — merge remote document before tick loop
 
-## Next (Phase 7)
+## Next
 
-- Third domain: `code` (repo patches as artifact)
-- CI on GitHub Actions
-- Network sync transport for `merge_doc.json` blobs
+See `docs/PHASE7.md` for the code domain and CI.

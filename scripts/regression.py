@@ -39,7 +39,7 @@ def run_once(domain: str) -> tuple[bool, str]:
 
 def main() -> int:
     failures = []
-    for domain in ("schedule", "story"):
+    for domain in ("schedule", "story", "code"):
         wins = 0
         for i in range(RUNS_PER_DOMAIN):
             ok, out = run_once(domain)

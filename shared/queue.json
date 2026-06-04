@@ -1,16 +1,5 @@
 [
   {
-    "id": "TASK-B3",
-    "kind": "write_beat",
-    "payload": {
-      "beat": "B3",
-      "pressure": 1.0
-    },
-    "status": "queued",
-    "claimed_by": null,
-    "claimed_at_ms": null
-  },
-  {
     "id": "TASK-B4",
     "kind": "write_beat",
     "payload": {

@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "TASK-F2",
+    "kind": "implement_file",
+    "payload": {
+      "file": "F2",
+      "pressure": 1.0
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-F3",
+    "kind": "implement_file",
+    "payload": {
+      "file": "F3",
+      "pressure": 1.0
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-F4",
+    "kind": "implement_file",
+    "payload": {
+      "file": "F4",
+      "pressure": 1.0
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-F5",
+    "kind": "implement_file",
+    "payload": {
+      "file": "F5",
+      "pressure": 1.0
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  }
+]

@@ -30,6 +30,7 @@ jobs:
           python scripts/test_phase5.py
           python scripts/test_phase6.py
           python scripts/test_phase7.py
+          python scripts/test_phase8.py
 
       - name: Regression (schedule, story, code)
         run: python scripts/regression.py

@@ -40,8 +40,6 @@ python scripts/regression.py
 
 GitHub Actions workflow `.github/workflows/ci.yml` runs phase tests + regression on push/PR.
 
-## Next (Phase 8)
+## Next
 
-- LLM code patches via Ollama (structured output)
-- Network transport for `merge_doc.json` sync
-- Export solved `contents` to `fixtures/code_project/` on disk
+See `docs/PHASE8.md` for LLM code, CRDT sync, and fixture export.

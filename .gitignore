@@ -21,6 +21,10 @@ workspace/artifact/
 results/*
 !results/.gitkeep
 
+fixtures/code_project/*
+!fixtures/code_project/.gitkeep
+fixtures/code_project_test/
+
 # OS / editor
 .DS_Store
 Thumbs.db

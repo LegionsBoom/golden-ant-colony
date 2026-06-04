@@ -35,6 +35,7 @@ from coordination import GitStigmergyLayer, Task  # noqa: E402
 from core.domain import ColonyContext  # noqa: E402
 from core.metrics import ColonyMetrics  # noqa: E402
 from core.persistence import Phase4Persistence  # noqa: E402
+from core.code_export import export_code_artifact  # noqa: E402
 from core.snapshots import write_snapshot  # noqa: E402
 from core.token_budget import TokenBudget  # noqa: E402
 from llm.embeddings import EmbeddingProvider  # noqa: E402
@@ -233,6 +234,9 @@ def main() -> None:
         if solved:
             colony.persistence.commit_solve(args.task, t + 1)
             colony.persistence.sync_materialized("system", colony.git)
+            if args.task == "code":
+                exported = export_code_artifact(artifact)
+                print(f"  exported → {exported}")
             print(f"\n{args.task} solved.")
             break
         if args.once:

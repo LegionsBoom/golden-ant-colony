@@ -77,6 +77,11 @@ python scripts/merge_peer_crdt.py path\to\peer\merge_doc.json
 python run_colony.py --reset --task code
 python scripts/test_phase7.py
 
+# Phase 8 — LLM code, CRDT HTTP sync, fixture export (see docs/PHASE8.md)
+python scripts/test_phase8.py
+python scripts/crdt_sync_server.py --port 8765
+python run_colony.py --reset --task code --llm
+
 # Architecture diagram
 python scripts/export_diagram.py
 ```

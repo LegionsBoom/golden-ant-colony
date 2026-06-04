@@ -224,3 +224,13 @@ class CodeDomain:
 
     def region_snippet(self, artifact: dict[str, Any], region_id: str) -> str:
         return json.dumps(self.region_view(artifact, region_id), sort_keys=True)
+
+    def llm_test_spec(self, region_id: str) -> str:
+        specs = {
+            "F1": "add(2,3)==5 and mul(4,5)==20",
+            "F2": "reverse_text('abc')=='cba' and count_vowels('hello')==2",
+            "F3": "unique_sorted([3,1,2,2])==[1,2,3]",
+            "F4": "merge_counts({'a':1},{'a':2,'b':1})=={'a':3,'b':1}",
+            "F5": "golden_step(1.0,1.0) ≈ 0.618 + 0.42",
+        }
+        return specs.get(region_id, "all functions must pass when executed")

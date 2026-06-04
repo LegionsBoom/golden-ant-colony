@@ -60,6 +60,27 @@ class BuilderAgent(StigmergicAgent):
         ok, _ = validate_patch_for_artifact(ctx.domain.name, artifact, patch)
         return patch if ok else None
 
+    def _llm_code_patch(
+        self,
+        ctx: ColonyContext,
+        artifact: dict[str, Any],
+        region_id: str,
+        local_p: float,
+    ) -> dict[str, Any] | None:
+        if not self.ollama:
+            return None
+        result = self.ollama.propose_code_module(artifact, region_id, local_p)
+        self._log_llm_result(ctx, region_id, result)
+        if not result.source_code:
+            return None
+        contents = dict(artifact.get("contents", {}))
+        contents[region_id] = result.source_code
+        patch = {"contents": contents, "region": region_id, "mode": "llm"}
+        ok, _ = validate_patch_for_artifact(ctx.domain.name, artifact, patch)
+        if not ok or not ctx.domain.patch_improves(artifact, patch):
+            return None
+        return patch
+
     def _llm_story_patch(
         self,
         ctx: ColonyContext,
@@ -117,6 +138,10 @@ class BuilderAgent(StigmergicAgent):
                     return patch
             elif domain.name == "story":
                 patch = self._llm_story_patch(ctx, artifact, target, local_p)
+                if patch:
+                    return patch
+            elif domain.name == "code":
+                patch = self._llm_code_patch(ctx, artifact, target, local_p)
                 if patch:
                     return patch
             self._log_metrics(

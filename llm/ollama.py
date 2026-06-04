@@ -51,6 +51,13 @@ class LlmResult:
             return text if text else None
         return None
 
+    @property
+    def source_code(self) -> str | None:
+        if self.payload and "source" in self.payload:
+            text = str(self.payload["source"]).strip()
+            return text if text else None
+        return None
+
 
 class OllamaClient:
     def __init__(
@@ -147,6 +154,41 @@ class OllamaClient:
             return {"paragraph": text}
 
         return self._generate_with_retries(prompt, parse)
+
+    def propose_code_module(
+        self,
+        code_artifact: dict[str, Any],
+        file_id: str,
+        local_pressure: float,
+    ) -> LlmResult:
+        from tasks.code_domain import _run_module_tests
+
+        meta = next((f for f in code_artifact.get("files", []) if f["id"] == file_id), None)
+        module = meta.get("module", file_id) if meta else file_id
+        stub = code_artifact.get("contents", {}).get(file_id, "")
+        prompt = (
+            "You are a stigmergic code-writing ant. Output JSON only.\n"
+            'Schema: {"source": "python module source as a single string"}\n\n'
+            f"File id: {file_id}\n"
+            f"Module: {module}\n"
+            f"Pressure: {local_pressure:.3f}\n"
+            f"Current stub:\n{stub}\n\n"
+            "Implement all functions. No NotImplementedError. No TODO. "
+            "Only standard library. Valid Python 3."
+        )
+
+        def parse(raw: str) -> dict[str, Any] | None:
+            obj = _parse_json_object(raw)
+            if not obj or "source" not in obj:
+                return None
+            source = str(obj["source"]).strip()
+            if "NotImplementedError" in source or "TODO" in source:
+                return None
+            if not _run_module_tests(file_id, source):
+                return None
+            return {"source": source}
+
+        return self._generate_with_retries(prompt, parse, max_retries=LLM_MAX_RETRIES)
 
     def _generate_with_retries(
         self,

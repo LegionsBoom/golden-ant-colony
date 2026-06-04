@@ -1,0 +1,2 @@
+# Optional Phase 6 native backend (requires Rust/Cargo)
+automerge>=0.5

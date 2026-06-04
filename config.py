@@ -38,3 +38,6 @@ SNAPSHOT_INTERVAL = 5
 PHASE4_GIT_MILESTONES = True
 PHASE4_CRDT = True
 PHASE4_EVENT_DECAY = True
+
+# Phase 6 — merge CRDT (LWW; native Automerge if `pip install automerge` + Rust)
+PHASE6_MERGE_CRDT = True

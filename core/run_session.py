@@ -6,7 +6,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from config import MAX_TICKS
+from config import MAX_TICKS, PHASE6_MERGE_CRDT
 from run_colony import GoldenAntColony, bootstrap
 
 
@@ -22,6 +22,7 @@ class RunConfig:
     git_milestones: bool = True
     crdt: bool = True
     event_decay: bool = True
+    merge_crdt: bool = PHASE6_MERGE_CRDT
     use_pressure_field: bool = True
     quiet: bool = True
 
@@ -75,7 +76,9 @@ def run_colony_session(condition: str, cfg: RunConfig) -> RunResult:
         git_milestones=cfg.git_milestones,
         crdt=cfg.crdt,
         event_decay=cfg.event_decay,
+        merge_crdt=cfg.merge_crdt,
     )
+    colony.persistence.hydrate_git(colony.git)
     colony.ctx.use_pressure_field = cfg.use_pressure_field
 
     t0 = time.perf_counter()

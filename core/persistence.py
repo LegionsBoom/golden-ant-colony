@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from core.automerge_store import CoordinationCrdt
 from core.crdt_store import CrdtStore
 from core.event_decay import EventDecayEngine
 from core.git_milestones import GitMilestoneCommitter, MILESTONE_EVENTS
@@ -19,6 +20,7 @@ class Phase4Persistence:
     - 4A: Git commits only on milestone events (not every tick)
     - 4B: Append-only CRDT op-log mirroring queue/active/artifact
     - 4C: Event-sourced decay weights (feeds scalar pressure hints)
+    - 6:  LWW merge CRDT (optional native Automerge when installed)
     """
 
     def __init__(
@@ -30,14 +32,17 @@ class Phase4Persistence:
         git_milestones: bool = True,
         crdt: bool = True,
         event_decay: bool = True,
+        merge_crdt: bool = True,
     ) -> None:
         self.git = GitMilestoneCommitter(
             git_root, shared, workspace, enabled=git_milestones
         )
         self.crdt = CrdtStore(workspace, enabled=crdt)
+        self.merge = CoordinationCrdt(workspace, enabled=merge_crdt)
         self.decay = EventDecayEngine(workspace, enabled=event_decay)
         self.git_milestones = git_milestones
         self.crdt_enabled = crdt
+        self.merge_crdt = merge_crdt
         self.event_decay = event_decay
 
     def ensure_repo(self) -> bool:
@@ -46,15 +51,29 @@ class Phase4Persistence:
     def pull_latest(self) -> bool:
         return self.git.pull_latest()
 
+    def hydrate_git(self, git: GitStigmergyLayer) -> bool:
+        if self.merge_crdt:
+            return self.merge.hydrate_git(git)
+        return False
+
+    def merge_peer(self, peer_doc_path: Path) -> int:
+        if not self.merge_crdt:
+            return 0
+        return self.merge.merge_file(peer_doc_path)
+
     def on_event(self, agent: str, event_type: str, payload: dict[str, Any]) -> None:
         if self.crdt_enabled:
             self.crdt.record_event(agent, event_type, payload)
+        if self.merge_crdt:
+            self.merge.append_event(agent, event_type, payload)
         if self.event_decay:
             self.decay.on_event(event_type, payload)
         if self.git_milestones and event_type in MILESTONE_EVENTS:
             self.git.on_event(agent, event_type, payload)
 
     def sync_materialized(self, agent: str, git: GitStigmergyLayer) -> None:
+        if self.merge_crdt:
+            self.merge.sync_from_git(agent, git)
         if not self.crdt_enabled:
             return
         self.crdt.set_queue(agent, git.queue)

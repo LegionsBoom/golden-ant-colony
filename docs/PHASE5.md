@@ -58,3 +58,7 @@ from experiments.baselines import run_conversation_schedule
 run_colony_session("stigmergy_full", RunConfig(domain="schedule", max_ticks=25))
 run_conversation_schedule(max_rounds=25)
 ```
+
+## Next
+
+See `docs/PHASE6.md` for merge CRDT coordination.

@@ -21,6 +21,7 @@ from config import (  # noqa: E402
     PHASE4_CRDT,
     PHASE4_EVENT_DECAY,
     PHASE4_GIT_MILESTONES,
+    PHASE6_MERGE_CRDT,
     PHI,
     PHI_INV,
     POLL_SECONDS,
@@ -53,6 +54,7 @@ class GoldenAntColony:
         git_milestones: bool = PHASE4_GIT_MILESTONES,
         crdt: bool = PHASE4_CRDT,
         event_decay: bool = PHASE4_EVENT_DECAY,
+        merge_crdt: bool = PHASE6_MERGE_CRDT,
     ) -> None:
         self.domain = get_domain(domain_name)
         self.persistence = Phase4Persistence(
@@ -62,9 +64,11 @@ class GoldenAntColony:
             git_milestones=git_milestones,
             crdt=crdt,
             event_decay=event_decay,
+            merge_crdt=merge_crdt,
         )
         self.persistence.ensure_repo()
         self.git = GitStigmergyLayer(domain=self.domain, persistence=self.persistence)
+        self.persistence.hydrate_git(self.git)
         embedder = EmbeddingProvider(use_ollama=use_embed)
         self.field = GoldenPheromoneField(
             use_faiss=use_faiss,
@@ -162,6 +166,17 @@ def main() -> None:
         action="store_true",
         help="Disable Phase 4 event-sourced decay hints",
     )
+    parser.add_argument(
+        "--no-merge-crdt",
+        action="store_true",
+        help="Disable Phase 6 LWW merge CRDT document",
+    )
+    parser.add_argument(
+        "--merge-peer",
+        type=str,
+        default=None,
+        help="Path to peer workspace/crdt/merge_doc.json to merge before run",
+    )
     args = parser.parse_args()
 
     bootstrap(args.task, args.reset)
@@ -173,7 +188,11 @@ def main() -> None:
         git_milestones=not args.no_git_milestones,
         crdt=not args.no_crdt,
         event_decay=not args.no_event_decay,
+        merge_crdt=not args.no_merge_crdt,
     )
+    if args.merge_peer:
+        colony.persistence.merge_peer(Path(args.merge_peer))
+        colony.persistence.hydrate_git(colony.git)
     if args.llm and colony.ollama:
         colony.ollama.config.model = args.model
 
@@ -181,7 +200,11 @@ def main() -> None:
     print(f"  domain:    {args.task}")
     print(f"  phi^-1:    {PHI_INV:.6f}  phi: {PHI:.6f}")
     print(f"  workspace: {WORKSPACE}")
-    print(f"  phase4:    git={not args.no_git_milestones} crdt={not args.no_crdt} decay={not args.no_event_decay}")
+    print(
+        f"  phase4:    git={not args.no_git_milestones} crdt={not args.no_crdt} "
+        f"decay={not args.no_event_decay} merge={not args.no_merge_crdt} "
+        f"({colony.persistence.merge.backend})"
+    )
     print(f"  vector:    {colony.field.backend}")
     if args.embed:
         print(f"  embed:     {colony.field.embedder.backend}")
@@ -238,6 +261,8 @@ def main() -> None:
         last_snapshot=str(last_snapshot) if last_snapshot else None,
         phase4_git_commits=colony.persistence.git_commits,
         phase4_crdt_seq=colony.persistence.crdt.seq,
+        phase6_merge_clock=colony.persistence.merge.clock,
+        phase6_merge_backend=colony.persistence.merge.backend,
     )
 
     print(f"\nArtifact: {colony.git.artifact_path}")

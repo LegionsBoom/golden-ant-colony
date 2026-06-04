@@ -34,6 +34,10 @@ ABLATIONS: dict[str, RunConfig] = {
         git_milestones=False,
         crdt=False,
         event_decay=False,
+        merge_crdt=False,
+    ),
+    "stigmergy_no_merge": RunConfig(
+        merge_crdt=False,
     ),
 }
 

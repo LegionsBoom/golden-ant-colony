@@ -101,6 +101,9 @@ class GitMilestoneCommitter:
                 self.workspace / "events",
                 self.workspace / "crdt",
             ]
+            merge_doc = self.workspace / "crdt" / "merge_doc.json"
+            if merge_doc.exists():
+                paths.append(merge_doc)
             existing = [str(p.relative_to(self.git_root)) for p in paths if p.exists()]
             if existing:
                 subprocess.run(

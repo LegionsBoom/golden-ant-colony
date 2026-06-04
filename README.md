@@ -68,6 +68,11 @@ python scripts/test_phase4.py
 python experiments/run_benchmark.py --quick
 python scripts/test_phase5.py
 
+# Phase 6 — merge CRDT (see docs/PHASE6.md)
+python run_colony.py --reset --task schedule
+python scripts/test_phase6.py
+python scripts/merge_peer_crdt.py path\to\peer\merge_doc.json
+
 # Architecture diagram
 python scripts/export_diagram.py
 ```
@@ -85,8 +90,8 @@ git commit -m "colony bootstrap"
 | Stage | Environment |
 |-------|-------------|
 | Now | Vector pheromone + JSON + milestone Git + CRDT op-log |
-| Now | Phase 5 benchmark harness under `experiments/` |
-| Later | Full CRDT merge (Automerge), distributed colonies |
+| Now | Phase 6 LWW merge CRDT + optional Automerge |
+| Later | `code` domain, network CRDT sync, distributed colonies |
 | Vision | Fractal hierarchical phi-scaled fields |
 
 ## Pressure rule

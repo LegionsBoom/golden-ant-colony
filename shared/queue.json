@@ -1,16 +1,5 @@
 [
   {
-    "id": "TASK-M2",
-    "kind": "assign_meeting",
-    "payload": {
-      "meeting": "M2",
-      "pressure": 1.3900000000000001
-    },
-    "status": "queued",
-    "claimed_by": null,
-    "claimed_at_ms": null
-  },
-  {
     "id": "TASK-M3",
     "kind": "assign_meeting",
     "payload": {

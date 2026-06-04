@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "TASK-M4",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M4",
+      "pressure": 1.4500000000000002
+    },
+    "status": "active",
+    "claimed_by": "builder-optimize",
+    "claimed_at_ms": 1780614343273
+  }
+]

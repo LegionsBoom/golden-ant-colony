@@ -1,0 +1,10 @@
+graph TD
+    A["Shared Environment<br/>Vector Pheromone + File Persistence"] --> B["Persistent Layer<br/>COORDINATION.md style"]
+    A --> C["Dynamic Layer<br/>Pressure-Field Kernel"]
+    B --> D["shared/queue.json<br/>active.json<br/>knowledge.jsonl<br/>events/*.jsonl"]
+    C --> E["Pressure P(S)<br/>Golden Decay phi^-1 ~ 0.618"]
+    C --> V["FAISS / numpy / python<br/>local embedding search"]
+    D & E --> F["THINKER / BUILDER-* / GUARDIAN<br/>Local pressure sensing"]
+    F --> G["Greedy + Ollama Patches"]
+    G --> A
+    style A fill:#f0f0f0,stroke:#333

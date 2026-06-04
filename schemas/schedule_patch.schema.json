@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SchedulePatch",
+  "type": "object",
+  "required": ["assignments", "region"],
+  "properties": {
+    "assignments": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["room", "start_slot"],
+        "properties": {
+          "room": { "type": "string" },
+          "start_slot": { "type": "string" }
+        }
+      }
+    },
+    "region": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["llm", "heuristic", "heuristic-fallback"] }
+  },
+  "additionalProperties": false
+}

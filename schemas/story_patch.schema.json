@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StoryPatch",
+  "type": "object",
+  "required": ["paragraphs", "region"],
+  "properties": {
+    "paragraphs": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 20 }
+    },
+    "region": { "type": "string", "pattern": "^B[0-9]+$" },
+    "mode": { "enum": ["llm", "heuristic", "heuristic-fallback"] }
+  },
+  "additionalProperties": false
+}

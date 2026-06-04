@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Runtime workspace (regenerated on run)
+workspace/locks/
+workspace/reviews/
+workspace/events/
+workspace/metrics.jsonl
+workspace/pheromone/
+workspace/snapshots/
+workspace/crdt/
+workspace/artifact/
+
+# Benchmark outputs (keep folder marker)
+results/*
+!results/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+.idea/
+.vscode/

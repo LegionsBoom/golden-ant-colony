@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "TASK-M2",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M2",
+      "pressure": 1.3900000000000001
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-M3",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M3",
+      "pressure": 1.358
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-M4",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M4",
+      "pressure": 1.4500000000000002
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  },
+  {
+    "id": "TASK-M5",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M5",
+      "pressure": 1.3980000000000001
+    },
+    "status": "queued",
+    "claimed_by": null,
+    "claimed_at_ms": null
+  }
+]

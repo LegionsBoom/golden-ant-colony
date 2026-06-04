@@ -1,13 +1,1 @@
-[
-  {
-    "id": "TASK-F1",
-    "kind": "implement_file",
-    "payload": {
-      "file": "F1",
-      "pressure": 1.0
-    },
-    "status": "active",
-    "claimed_by": "builder-schedule",
-    "claimed_at_ms": 1780614650893
-  }
-]
+[]

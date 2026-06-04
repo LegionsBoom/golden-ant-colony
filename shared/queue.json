@@ -1,16 +1,5 @@
 [
   {
-    "id": "TASK-F3",
-    "kind": "implement_file",
-    "payload": {
-      "file": "F3",
-      "pressure": 1.0
-    },
-    "status": "queued",
-    "claimed_by": null,
-    "claimed_at_ms": null
-  },
-  {
     "id": "TASK-F4",
     "kind": "implement_file",
     "payload": {

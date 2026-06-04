@@ -1,13 +1,1 @@
-[
-  {
-    "id": "TASK-F2",
-    "kind": "implement_file",
-    "payload": {
-      "file": "F2",
-      "pressure": 1.0
-    },
-    "status": "active",
-    "claimed_by": "builder-optimize",
-    "claimed_at_ms": 1780614640230
-  }
-]
+[]

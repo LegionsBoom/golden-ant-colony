@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "TASK-M1",
+    "kind": "assign_meeting",
+    "payload": {
+      "meeting": "M1",
+      "pressure": 1.374
+    },
+    "status": "active",
+    "claimed_by": "builder-schedule",
+    "claimed_at_ms": 1780614337396
+  }
+]

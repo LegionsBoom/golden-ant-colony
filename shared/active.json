@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "id": "TASK-B1",
+    "kind": "write_beat",
+    "payload": {
+      "beat": "B1",
+      "pressure": 1.0
+    },
+    "status": "active",
+    "claimed_by": "builder-schedule",
+    "claimed_at_ms": 1780614597109
+  }
+]
